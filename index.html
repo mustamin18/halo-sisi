@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ucapan untuk Disti</title>
+  <style>
+    :root {
+      --pink-bg: #ffd3e6;
+      --pink-strong: #ff7aa2;
+      --text-dark: #4b2b36;
+    }
+
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 600px at 50% -10%, #ffe6f1 0%, var(--pink-bg) 60%, #ffc7de 100%);
+      overflow: hidden;
+      color: var(--text-dark);
+    }
+
+    .wrap {
+      position: relative;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid rgba(255, 122, 162, 0.25);
+      border-radius: 24px;
+      box-shadow: 0 10px 30px rgba(255, 122, 162, 0.25);
+      padding: 28px 32px;
+      text-align: center;
+      max-width: 720px;
+      width: min(92%, 720px);
+      animation: pop 600ms cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .title {
+      font-size: clamp(28px, 5vw, 48px);
+      margin: 0 0 8px 0;
+      line-height: 1.1;
+      letter-spacing: 0.5px;
+    }
+
+    .subtitle {
+      font-size: clamp(16px, 3.2vw, 24px);
+      margin: 6px 0 0 0;
+      display: none;
+    }
+
+    .accent {
+      color: var(--pink-strong);
+      font-weight: 700;
+    }
+
+    .btn {
+      margin-top: 16px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background-color: var(--pink-strong);
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .btn:hover {
+      background-color: #e05c88;
+    }
+
+    @keyframes pop {
+      from { transform: translateY(6px) scale(.98); opacity: 0; }
+      to   { transform: translateY(0) scale(1);    opacity: 1; }
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 16px;
+      opacity: 0.85;
+      filter: drop-shadow(0 2px 4px rgba(255, 0, 85, 0.25));
+      animation-name: floatUp, sway;
+      animation-timing-function: linear, ease-in-out;
+      animation-iteration-count: infinite, infinite;
+    }
+
+    @keyframes floatUp {
+      0%   { transform: translateY(20vh) scale(.8); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(-110vh) scale(1.1); opacity: 0; }
+    }
+
+    @keyframes sway {
+      0%   { transform: translateX(-10px); }
+      50%  { transform: translateX(10px); }
+      100% { transform: translateX(-10px); }
+    }
+
+    .ribbon {
+      position: absolute;
+      inset: -120px -120px auto auto;
+      width: 240px;
+      height: 240px;
+      background: conic-gradient(from 120deg, #fff0f6, #ffd5e5, #ffc2da, #ffd5e5, #fff0f6);
+      border-radius: 50% 0 50% 50%;
+      filter: blur(40px) saturate(1.1);
+      opacity: .35;
+      z-index: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="ribbon" aria-hidden="true"></div>
+
+    <div class="hearts" id="hearts" aria-hidden="true"></div>
+
+    <section class="card" role="group" aria-label="Ucapan untuk Disti">
+      <h1 class="title">Halo <span class="accent">Disti</span> ✨</h1>
+      <p class="subtitle" id="subtitle">Selamat pagi, semoga hari ini <span class="accent">full senyum</span> dan <span class="accent">bahagia</span> ❤</p>
+      <button class="btn" id="nextBtn">Next ➡️</button>
+    </section>
+  </div>
+
+  <audio id="bgMusic" autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const nextBtn = document.getElementById('nextBtn');
+    const subtitle = document.getElementById('subtitle');
+    nextBtn.addEventListener('click', () => {
+      subtitle.style.display = 'block';
+      nextBtn.style.display = 'none';
+    });
+
+    (function makeHearts() {
+      const container = document.getElementById('hearts');
+      const total = 50;
+      const symbols = ['❤', '💗', '💖', '💘', '💝', '💞'];
+
+      for (let i = 0; i < total; i++) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+
+        const size = Math.floor(12 + Math.random() * 28);
+        const left = Math.random() * 100;
+        const delay = Math.random() * 8;
+        const duration = 10 + Math.random() * 12;
+        const swayDuration = 3 + Math.random() * 3;
+        const rotate = (Math.random() * 20 - 10).toFixed(2);
+        const opacity = (0.35 + Math.random() * 0.65).toFixed(2);
+
+        h.style.left = left + 'vw';
+        h.style.bottom = (-10 - Math.random() * 40) + 'vh';
+        h.style.fontSize = size + 'px';
+        h.style.opacity = opacity;
+        h.style.transform = `rotate(${rotate}deg)`;
+        h.style.animationDuration = `${duration}s, ${swayDuration}s`;
+        h.style.animationDelay = `${delay}s, ${delay / 2}s`;
+
+        container.appendChild(h);
+      }
+
+      let cooldown = false;
+      window.addEventListener('pointermove', (e) => {
+        if (cooldown) return;
+        cooldown = true;
+        spawnHeart(e.clientX, e.clientY);
+        setTimeout(() => cooldown = false, 200);
+      });
+
+      function spawnHeart(x, y) {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.textContent = '❤';
+        const size = 18 + Math.random() * 18;
+        h.style.fontSize = size + 'px';
+        h.style.left = (x / window.innerWidth) * 100 + 'vw';
+        h.style.bottom = (100 - (y / window.innerHeight) * 100) + 'vh';
+        h.style.animationDuration = `${8 + Math.random() * 6}s, ${2.5 + Math.random() * 2}s`;
+        h.style.animationDelay = '0s, 0s';
+        h.style.opacity = 0.9;
+        container.appendChild(h);
+        setTimeout(() => h.remove(), 15000);
+      }
+    })();
+  </script>
+</body>
+</html>
